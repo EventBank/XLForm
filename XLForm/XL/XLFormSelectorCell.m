@@ -124,7 +124,11 @@
     _pickerView = [[UIPickerView alloc] init];
     _pickerView.delegate = self;
     _pickerView.dataSource = self;
-    [_pickerView selectRow:[self selectedIndex] inComponent:0 animated:NO];
+    // -1 when no option is selected, which can crash the picker.
+    NSInteger index = [self selectedIndex];
+    if (index >= 0 && index < (NSInteger)self.rowDescriptor.selectorOptions.count) {
+        [_pickerView selectRow:index inComponent:0 animated:NO];
+    }
     return _pickerView;
 }
 

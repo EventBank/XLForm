@@ -582,7 +582,11 @@
     XLFormBaseCell * cell = [formRow cellForFormController:self];
     if (cell != nil) {
         [self configureCell:cell];
-        [cell setNeedsUpdateConstraints];
+        // A cell with no constraints of its own (the built-in styles) sizes itself from its labels. Asking it to
+        // update constraints moves it to constraint-based sizing, where its content view fits to a height of zero.
+        if ([cell methodForSelector:@selector(updateConstraints)] != [UITableViewCell instanceMethodForSelector:@selector(updateConstraints)]) {
+            [cell setNeedsUpdateConstraints];
+        }
         [cell setNeedsLayout];
     }
     return cell;
